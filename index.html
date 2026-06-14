@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HBD ya mon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link id="candle-css" rel="stylesheet" href="candle-surprise/candle.css" disabled />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== GRAIN OVERLAY (cinematic texture) ===== -->
+  <div class="grain-overlay"></div>
+
+  <!-- ===== PAGE 1: OPENING ===== -->
+  <div id="page-opening" class="page page--active">
+
+    <!-- Ambient glow blobs -->
+    <div class="glow glow--top"></div>
+    <div class="glow glow--bottom"></div>
+
+    <!-- Center content -->
+    <div class="opening-content">
+
+      <!-- Greeting text with typing effect -->
+      <div class="greeting-block">
+        <p id="text-hai" class="greeting-line greeting-line--main"></p>
+        <p id="text-sesuatu" class="greeting-line greeting-line--sub"></p>
+      </div>
+
+      <!-- Music selection section -->
+      <div id="music-section" class="music-section hidden">
+        <p class="music-label">sebelum mulai, pilih lagu dulu ya mon</p>
+
+        <!-- Custom Music Player -->
+        <div class="player">
+          <!-- Album art placeholder -->
+
+
+          <!-- Track info -->
+          <div class="album-cover-wrap">
+            <img
+              id="album-cover"
+              src="assets/covers/ulang_tahun.jpg"
+              alt="Album Cover"
+            />
+          </div>
+
+          <div class="player__info">
+            <span class="player__track-name" id="track-name">Pilih lagu...</span>
+            <span class="player__track-num" id="track-num">— / 18</span>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="player__progress-wrap">
+            <div class="player__progress-bar">
+              <div class="player__progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="player__time">
+              <span id="time-current">0:00</span>
+              <span id="time-total">0:00</span>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="player__controls">
+            <button class="ctrl-btn" id="btn-prev" title="Sebelumnya">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+              </svg>
+            </button>
+            <button class="ctrl-btn ctrl-btn--play" id="btn-play" title="Play/Pause">
+              <svg id="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg id="icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="hidden">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+            <button class="ctrl-btn" id="btn-next" title="Berikutnya">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 18l8.5-6L6 6v12zm2.5-6 5.5 3.89V8.11L8.5 12zM16 6h2v12h-2z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Track selector dots -->
+          <div class="player__dots" id="player-dots"></div>
+        </div>
+
+        <!-- Lanjut button -->
+        <button id="btn-lanjut" class="btn-lanjut">
+          <span>lanjut</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+<!-- ===== PAGE 2: BLOW CANDLES ===== -->
+  <div id="page-candles" class="page">
+    <div class="inline-candle-scene">
+      <div id="birthdayText" class="candle-text">
+        <div id="mainTitle">make a wish dulu terus tiup lilinnya</div>
+        <div id="subTitle">semoga ga eror ya tuhan</div>
+        <button id="manualBlowBtn" type="button">kalau mic nggak kebaca, klik ini</button>
+      </div>
+
+      <div class="cake-stage" aria-hidden="true">
+        <div class="cake-container">
+          <div class="cake" id="cake"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== PAGE 3: HAPPY BIRTHDAY ===== -->
+  <div id="page-birthday" class="page">
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Glow decorations -->
+    <div class="bday-glow bday-glow--1"></div>
+    <div class="bday-glow bday-glow--2"></div>
+
+    <div class="bday-content">
+      <div class="bday-tag">hari ini hari spesialmu</div>
+      <h1 class="bday-title">
+        <span class="bday-line">Happy Birthday</span>
+        <span class="bday-line bday-line--name">Mona Nabila</span>
+      </h1>
+      <p class="bday-sub">hai mon... aku sebenernya bingung mau bikin apa jadi yaudah bikin beginian aja
+      </p>
+
+      <!-- Placeholder: scroll indicator to message page -->
+      <div class="scroll-hint">
+        <span>scroll ke bawah</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12l7 7 7-7"/>
+        </svg>
+      </div>
+    </div>
+    <!-- ===== SECTION: PERSONAL MESSAGES ===== -->
+  <div class="messages-section" id="messages-section">
+
+    <!-- Floating decorations -->
+    <div class="msg-deco msg-deco--1">✦</div>
+    <div class="msg-deco msg-deco--2">✿</div>
+    <div class="msg-deco msg-deco--3">✦</div>
+
+    <!-- Divider label -->
+    <div class="msg-divider">
+      <span>ada beberapa hal yang pengen aku bilang</span>
+    </div>
+
+    <!-- Bubble 1: Minta maaf soal dulu-dulu -->
+    <div class="msg-bubble msg-bubble--left fade-up">
+      <div class="msg-bubble__inner">
+        <span class="msg-bubble__tag">hal yang udah lama mau aku bilang</span>
+
+      <p class="typing-text" data-text="hai monaaaaa Tupperware emak AHAHAHA selamat ulang tahun ya"></p> 
+      <p class="typing-text" data-text="jujur aja aku tu bingung mau kasi apa di ulang tahun kamu yang ke 18 ini mau kasi kado,"></p> 
+      <p class="typing-text" data-text="supries card, buket atau boneka tapi bingung kasinya gimana soalnya jauh banget kan"></p> 
+      <p class="typing-text" data-text="aku sebenarnya pengen banget bikin begituan pake tangan dan kreativitasku sendiri gitu pengen"></p> 
+      <p class="typing-text" data-text="ngerasain aja si tapi ya apalah daya cuman bisa bikin web beginian nanti deh kapan-kapan"></p> 
+      <p class="typing-text" data-text="nanti deh aku kesana samperin kamu trus kasi kamu sesuatu hehe eh sekalian deh aku jemput kamu buat main ke jakarta sini"></p> 
+      <p class="typing-text" data-text="keliling pulau jawa nanti ku temenin kemana mana ku tunjukin ke tempat seru juga"></p> 
+      <p class="typing-text" data-text="janji pinky promise (kalo aku masi idup ya hehe)"></p>
+
+      </div>
+    <div class="photo-sticker photo-sticker--corner">
+  <img src="assets/kartun/cowo.jpg" alt="" draggable="false" />
+    </div>
+      </div>
+
+    <!-- Bubble 2: Bangga WYA Wardah -->
+    <div class="msg-bubble msg-bubble--right fade-up">
+      <div class="msg-bubble__inner">
+        <span class="msg-bubble__tag">kamu keren weh</span>
+
+        <p class="typing-text" data-text="oiya aku juga mau ngomong, emmm... semangat ya jalanin hari-harinya"></p> 
+        <p class="typing-text" data-text="aku tau pasti kamu kecapean apalagi sekarang kerja sampe pulangnya tengah malem terus"></p> 
+        <p class="typing-text" data-text="harus nya aku bisa anter jemput kamu pulang kerja tapi ya apalah daya beda pulau gini sih jauh banget yauda la mau gimana lagi T_T"></p> 
+        <p class="typing-text" data-text="oiya btw aku mau minta maaf kalo aku sering bikin salah sama kamu ya terus suka bikin kamu marah mulu"></p> 
+        <p class="typing-text" data-text="maafin aku juga karna dulu suka lebay, suka spam, suka ganggu kamu, terus juga suka ngeromantinsin semuanya padahal kan"></p> 
+        <p class="typing-text" data-text="kita cuma temenan doang yak.. hadehh adam adam emang ga jelas banget dasar :v"></p> 
+        <p class="typing-text" data-text="terus kemaren aku sempet baca chat lama kita di whatsapp, sumpah aku malu sendiri weh bacanya kaya ngerasa alay"></p> 
+        <p class="typing-text" data-text="dan ga jelas banget juga aku dulu astagaaa maaf yaa maaf banget sumpahhh janji ga akan aku ulangin lagi deh sumpill"></p>
+
+      </div>
+      <div class="photo-sticker photo-sticker--corner">
+        <img src="assets/kartun/kucingmekdi.jpg" alt="" draggable="false" />
+      </div>
+    </div>
+
+    <!-- Bubble 3: Jangan dengerin hujatan -->
+    <div class="msg-bubble msg-bubble--left fade-up">
+      <div class="msg-bubble__inner">
+        <span class="msg-bubble__tag">satu lagi nih</span>
+
+      <p class="typing-text" data-text="ihh jujur aja aku masi bangga banget sebenernya sama kamu mon karna bisa lolos WYA itu ga kebayang asli dari 6000 pendaftar"></p> 
+      <p class="typing-text" data-text="dan yang lolos cuman belasan doang kaya SUMPAHH GA NYANGKA KEREEN BANGEETT NJIR MANTAP LA"></p> 
+      <p class="typing-text" data-text="kamu tu perfect weh uda lah cantik cantiknya banget banget trus"></p> 
+      <p class="typing-text" data-text="banyak bakat trus la mandiri juga trus pinter trus imut lucu manis comel wkwk kaya permen kapas aja pokoknya hebat kamu"></p> 
+      <p class="typing-text" data-text="mon ga bosen bosenya nya aku bilang bangga sama kamu tau eh apa harusnya kaka bangga sama adek AWOKWAOKWOK"></p> 
+      <p class="typing-text" data-text="pokoknya tetep semangat yaaa ngejalanin itu semua jangan sering sedih sedih juga jaga kesehatan jangan sering begadang tu"></p> 
+      <p class="typing-text" data-text="nanti gampang sakit lagian kalo begadang juga nanti bikin bangunnya kesiangan terus kan kalo kesiangan juga nanti ga solat subuh lagi"></p> 
+      <p class="typing-text" data-text="yeuuu gabole itu kurang kurangin deh katanya mau jadi anak soleha yang berbakti kepada orang tua hayo makanya gabole nianggalin solat tau"></p> 
+      <p class="typing-text" data-text="oiya aku juga bangga sama kamu karna lebih milih berhijab di jaman sekarang ini keren dah sumpah kamu juga cantik banget kalo pake hijab pokoknya cocok banget"></p> 
+      <p class="typing-text" data-text="pokoknya aku BANGGAAA BENGEETT sama kamu dah jangan pernah berfikir buat lepas hijab yaa cantikk"></p> 
+      <p class="typing-text" data-text="(kalo di ruma ya bole kalo gada cowo yang liat kecuali uda nikah kalo itu gapapa) hehe :v"></p>
+
+      </div>
+            <div class="photo-peek photo-peek--right">
+        <img src="assets/kartun/cewe.jpg" alt="" draggable="false" />
+      </div>
+    </div>
+      
+<!-- Bubble 4 -->
+    <div class="msg-bubble msg-bubble--right fade-up">
+      <div class="msg-bubble__inner">
+        <span class="msg-bubble__tag">terakhir deh hehe</span>
+
+        <p class="typing-text" data-text="dan untuk soal yang ngomong aneh aneh ke kamu itu uda jangan terlalu di pikirin ya kalo ada yang nyiyirin atau ngomongin yang engga engga"></p>
+        <p class="typing-text" data-text="jangan di bawa perasaan pokoknya jangan sampe itu bikin kamu kecil hati kamu berhak ko banggain semua pencapaian kamu sendiri pokoknya TETAP SEMANGATTTT"></p>
+        <p class="typing-text" data-text="jadi ya gapapa banget kamu post itu di sosmed ko dan kalo misal nih misal misal ya misal kamu butuh aku bilang aja jangan malu malu"></p>
+        <p class="typing-text" data-text="jangan segan segan chat aku aja ya yaaa.. anggep aja kakamu ini bakal selalu ada ko buat adekku ANJAAYYY AWOKAWOKAOWK"></p>
+        <p class="typing-text" data-text="ya intinya jangan di bawa overthinking dah dari pada bikin stress juga kan udah be happy aja ya"></p>
+        <p class="typing-text" data-text="tetap lah jadi gadis manis yang punya berjuta energi untuk ceria teruslah ukir karir mu dengan penuh semangat dan tetaplah melangkah dengan langkahan yang penuh dengan rasa syukur dan percaya diri"></p>
+        <p class="typing-text" data-text="never stop being a good person, even if thousands of bad things happens to you ;)"></p>
+      </div>
+    </div>
+  <!-- ===== FLOATING BACKGROUND PHOTOS ===== -->
+    <!-- Foto melayang di background, subtle & dreamy -->
+    <div class="float-photo float-photo--1">
+      <img src="assets/kartun/cef.jpg" alt="" draggable="false" />
+    </div>
+    <div class="float-photo float-photo--2">
+      <img src="assets/kartun/kupu.jpg" alt="" draggable="false" />
+    </div>
+        <div class="float-photo float-photo--3">
+      <img src="assets/kartun/fatcat.jpg" alt="" draggable="false" />
+      </div>
+        <div class="float-photo float-photo--4">
+      <img src="assets/kartun/dino.jpg" alt="" draggable="false" />
+      </div>
+              <div class="float-photo float-photo--5">
+      <img src="assets/kartun/zzz.jpg" alt="" draggable="false" />
+    </div>
+
+    <!-- Kanan tengah, sticker bulat -->
+    <div class="scrap scrap--sticker scrap--b" aria-hidden="true">
+      <img src="assets/kartun/badut.jpg" alt="" draggable="false" />
+    </div>
+
+    <!-- Kiri bawah, floating kecil opacity rendah -->
+    <div class="scrap scrap--float scrap--c" aria-hidden="true">
+      <img src="assets/kartun/balon.jpg" alt="" draggable="false" />
+    </div>
+
+    <!-- Kiri tengah, sticker kecil -->
+    <div class="scrap scrap--sticker scrap--e" aria-hidden="true">
+      <img src="assets/kartun/cef.jpg" alt="" draggable="false" />
+    </div>
+
+
+
+  <!-- Closing note -->
+  <div class="msg-closing fade-up">
+    <p>sekali lagi happy birthday ya mon</p>
+    <p class="msg-closing__sub">semoga semua yang kamu mau, kecapai semuanya</p>
+
+    <div class="photo-stack-section">
+      <div class="mini-photo-pile" id="open-photo-album">
+        <img src="assets/image/cantik.jpg" alt="">
+        <img src="assets/image/gemes.jpg" alt="">
+        <img src="assets/image/mewek.jpg" alt="">
+        <img src="assets/image/midfing.jpg" alt="">
+        <img src="assets/image/mucu.jpg" alt="">
+        <img src="assets/image/mucu2.jpg" alt="">
+        <img src="assets/image/nangis.jpg" alt="">
+        <img src="assets/image/pamer.jpg" alt="">
+      </div>
+    </div>
+
+  <button id="btn-open-flower" class="btn-open-flower" type="button">
+        lanjut
+      </button>
+    </div>
+    <!-- END Closing note -->
+
+    </div>
+</div>
+
+
+  <!-- ===== PAGE 4: FLOWER BLOOM SURPRISE ===== -->
+  <div id="page-flower" class="page page-flower">
+    <iframe
+      id="flower-frame"
+      class="flower-frame"
+      title="Bunga peonia untuk Mona"
+      src="flower-surprise/peonia.html"
+      data-src="flower-surprise/peonia.html"
+    ></iframe>
+
+    <div class="flower-overlay-text">
+      <span>hai mon</span>
+      <p>moga aja kamu suka sama animasinya wkwkwk.</p>
+
+      <button
+        id="btn-open-particle"
+        class="btn-open-particle"
+        type="button">
+        kejutan terakhir
+      </button>
+    </div>
+
+    <button id="btn-back-birthday" class="btn-back-birthday" type="button">
+      balik ke ucapan
+    </button>
+  </div>
+
+  <div id="page-particle" class="page page-particle">
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="particle-header">
+      <span>kejutan terakhir</span>
+      <p>geser layar buat muter partikelnya</p>
+    </div>
+
+    <button id="btn-open-text-panel" class="btn-open-text-panel" type="button">
+      tulis sendiri
+    </button>
+
+    <button id="btn-back-from-particle" class="btn-back-from-particle" type="button">
+      kembali
+    </button>
+
+    <div id="particle-countdown" class="particle-countdown hidden">3</div>
+
+    <div id="particle-text-panel" class="particle-text-panel hidden">
+      <div class="particle-text-card">
+        <p>mau partikel ini ngebentuk tulisan apa?</p>
+
+        <div class="particle-text-control">
+          <input
+            id="particle-text-input"
+            type="text"
+            maxlength="32"
+            placeholder="contoh: Mona"
+          />
+
+          <button id="btn-text-morph" type="button">
+            selesai
+          </button>
+        </div>
+
+        <button id="btn-close-text-panel" type="button">
+          tutup
+        </button>
+      </div>
+    </div>
+
+    <div class="particle-control-row">
+      <select id="particle-shape-select" class="particle-select">
+        <option value="default">HBD</option>
+        <option value="flower">bunga</option>
+        <option value="star">bintang</option>
+        <option value="blackhole">blackhole</option>
+        <option value="cat">kucing</option>
+        <option value="rabbit">kelinci</option>
+        <option value="planet">planet</option>
+        <option value="moon">moon</option>
+        <option value="whale">whale</option>
+        <option value="jellyfish">jellyfish</option>
+        <option value="spaceCat">space cat</option>
+      </select>
+
+      <div class="particle-sliders">
+        <label>
+          warna
+          <input id="particle-hue" type="range" min="0" max="360" value="320">
+        </label>
+
+        <label>
+          glow
+          <input id="particle-glow" type="range" min="0.4" max="2.5" step="0.1" value="1.2">
+        </label>
+
+        <label>
+          size
+          <input id="particle-size" type="range" min="0.7" max="2.8" step="0.1" value="1.4">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div id="photo-album-overlay" class="photo-album-overlay hidden">
+  <button id="photo-album-back" class="photo-album-back" type="button">kembali</button>
+
+  <div class="photo-album-board">
+    <button class="album-photo"><img src="assets/image/cantik.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/gemes.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/kejepit.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/kungkang.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/masak.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/mata.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/mekup.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/mewek.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/midfing.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/mucu.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/mucu2.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/nangis.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/pamer.jpg" alt=""></button>
+    <button class="album-photo"><img src="assets/image/sekola.jpg" alt=""></button>
+  </div>
+</div>
+
+
+<div id="photo-viewer" class="photo-viewer hidden">
+  <img id="photo-viewer-img" src="" alt="">
+</div>
+
+    <audio id="audio-player" preload="none"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="particle-morph.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
